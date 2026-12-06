@@ -28,7 +28,7 @@ function normalizeGroups(source) {
 function setColor(nextColor) {
   color = colors.includes(nextColor) ? nextColor : 'YELLOW';
   const palette = {
-    CREAM: ['#fff8dc', '#f4e8bd'], YELLOW: ['#fff7c7', '#ffef9f'],
+    CREAM: ['#fff8dc', '#f4e8bd'], YELLOW: ['#fff1a8', '#ffdf82'],
     PINK: ['#ffd6e7', '#f7bad1'], BLUE: ['#d7efff', '#b9e0f8'],
     GREEN: ['#dff5d8', '#c6e8b9'], LAVENDER: ['#e7ddff', '#d2c2f2']
   };
