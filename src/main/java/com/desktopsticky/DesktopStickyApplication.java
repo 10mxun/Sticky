@@ -19,8 +19,12 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.geometry.Pos;
 import javafx.scene.paint.Color;
 import javafx.scene.web.WebView;
+import javafx.scene.control.Button;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -63,7 +67,21 @@ public final class DesktopStickyApplication extends Application {
         manager.initStyle(StageStyle.UNDECORATED);
         manager.setTitle("Daily Todos");
         manager.getIcons().add(createAppIcon());
-        Scene scene = new Scene(web, note.width, note.height, Color.web(note.color.hex));
+        Button close = trafficButton("#ff5d68");
+        close.setOnAction(e -> manager.close());
+        Button minimize = trafficButton("#ffbd2e");
+        minimize.setOnAction(e -> manager.setIconified(true));
+        HBox traffic = new HBox(8, close, minimize);
+        traffic.setAlignment(Pos.CENTER_LEFT);
+
+        AnchorPane root = new AnchorPane(web, traffic);
+        AnchorPane.setTopAnchor(web, 0.0);
+        AnchorPane.setRightAnchor(web, 0.0);
+        AnchorPane.setBottomAnchor(web, 0.0);
+        AnchorPane.setLeftAnchor(web, 0.0);
+        AnchorPane.setTopAnchor(traffic, 17.0);
+        AnchorPane.setLeftAnchor(traffic, 14.0);
+        Scene scene = new Scene(root, note.width, note.height, Color.web(note.color.hex));
         manager.setScene(scene);
         manager.setAlwaysOnTop(note.alwaysOnTop);
         restoreWindowBounds();
@@ -99,6 +117,16 @@ public final class DesktopStickyApplication extends Application {
         note.width = manager.getWidth();
         note.height = manager.getHeight();
         service.save();
+    }
+
+    private Button trafficButton(String color) {
+        Button button = new Button();
+        button.setMinSize(14, 14);
+        button.setPrefSize(14, 14);
+        button.setMaxSize(14, 14);
+        button.setFocusTraversable(false);
+        button.setStyle("-fx-background-color:" + color + ";-fx-background-radius:50%;-fx-padding:0;");
+        return button;
     }
 
     private Image createAppIcon() {
